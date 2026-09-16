@@ -1,0 +1,132 @@
+.chatWindow {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar span {
+  margin: 1rem 2rem;
+}
+
+.userIconDiv {
+  margin: 1rem 2rem;
+  cursor: pointer;
+}
+
+.userIcon {
+  background-color: #339cff;
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* INPUT SECTION */
+.chatInput {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* 🔥 FLEX FIX */
+.inputBox {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  gap: 12px; /* 👈 spacing between input, send, mic */
+}
+
+/* INPUT */
+.inputBox input {
+  flex: 1; /* 👈 important */
+  border: none;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-color);
+  padding: 16px;
+  font-size: 0.9rem;
+  border-radius: 14px;
+  outline: none;
+}
+
+/* SEND BUTTON */
+#submit {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-color);
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+#submit:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* MIC BUTTON */
+.micBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-color);
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.micBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* INFO */
+.info {
+  font-size: 0.8rem;
+  color: gray;
+  margin-top: 8px;
+}
+
+/* DROPDOWN */
+.dropDown {
+  position: absolute;
+  top: 4rem;
+  right: 4rem;
+  width: 150px;
+  background-color: var(--sidebar-bg);
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  text-align: left;
+  z-index: 1000;
+}
+
+.dropDownItem {
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.dropDownItem:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
