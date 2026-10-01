@@ -149,7 +149,7 @@ function ChatWindow() {
       {/* NAVBAR */}
       <div className="navbar">
         <span>
-          SigmaGPT <i className="fa-solid fa-chevron-down"></i>
+          ApnaGPT <i className="fa-solid fa-chevron-down"></i>
         </span>
 
         <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
@@ -222,7 +222,7 @@ function ChatWindow() {
         </div>
 
         <p className="info">
-          SigmaGPT can make mistakes. Check important info.
+          ApnaGPT can make mistakes. Check important info.
         </p>
       </div>
 

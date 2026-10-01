@@ -25,16 +25,14 @@ ApnaGPT allows users to:
 ⚡ React Context API for global frontend state management
 🔄 RESTful API design with proper separation of concerns
 
-
 🏗️ System Architecture
 Frontend (React)
-      ↓
+↓
 FastAPI Backend (REST API Layer)
-      ↓
+↓
 Service Layer (Business Logic / AI / Auth)
-      ↓
+↓
 Database Layer (PostgreSQL via SQLAlchemy)
-
 
 🛠️ Tech Stack
 Frontend
@@ -43,7 +41,6 @@ Context API
 React Router DOM
 CSS3
 Fetch API
-
 
 Backend
 FastAPI
@@ -57,33 +54,33 @@ OpenAI API integration
 
 Backend
 Backend/app
-├── core/        → Config + Security (JWT)
-├── db/          → Database connection
-├── models/      → Database models (User, Chat, Settings)
-├── routes/      → API endpoints
-├── schemas/     → Request/Response validation
-├── services/    → Business logic (Auth, AI, etc.)
-└── main.py      → App entry point
+├── core/ → Config + Security (JWT)
+├── db/ → Database connection
+├── models/ → Database models (User, Chat, Settings)
+├── routes/ → API endpoints
+├── schemas/ → Request/Response validation
+├── services/ → Business logic (Auth, AI, etc.)
+└── main.py → App entry point
 
 Frontend
 Frontend/src
-├── api/         → API service layer
-├── pages/       → Login, Register, Settings, Upgrade
-├── components/  → UI components (Sidebar, ProtectedRoute)
-├── context/     → Global state (MyContext)
-├── ChatWindow   → Main chat UI
+├── api/ → API service layer
+├── pages/ → Login, Register, Settings, Upgrade
+├── components/ → UI components (Sidebar, ProtectedRoute)
+├── context/ → Global state (MyContext)
+├── ChatWindow → Main chat UI
 └── App.jsx
 
 🚀 Setup Instructions
 1️⃣ Clone Repository
-git clone https://github.com/vimlesh5464/ApnaChatpgt
+git clone https://github.com/Nidhi6869/ApnaChatpgt
 
 cd ApnaGPT-main
 2️⃣ Backend Setup
 cd Backend
 
-python -m venv env
-source env/bin/activate   # Windows: env\Scripts\activate
+python -m venv venv
+source venv/bin/activate # Windows: venv\Scripts\activate
 
 pip install -r requirements.txt
 Run Backend
@@ -105,32 +102,32 @@ OPENAI_API_KEY=your_openai_api_key
 🧠 System Design Explanation (Interview Ready)
 
 1. Authentication Flow
-User logs in → backend generates JWT token
-Token stored in localStorage
-Sent via Authorization header for protected routes
+   User logs in → backend generates JWT token
+   Token stored in localStorage
+   Sent via Authorization header for protected routes
 
 2. Chat System Design
-Each conversation = Thread
-Each message stored in database
-Messages separated into user and assistant roles
-Enables persistent chat memory
+   Each conversation = Thread
+   Each message stored in database
+   Messages separated into user and assistant roles
+   Enables persistent chat memory
 
 3. AI Integration
-Backend calls OpenAI API
-Response processed in service layer
-Stored in database before sending to frontend
+   Backend calls OpenAI API
+   Response processed in service layer
+   Stored in database before sending to frontend
 
 4. State Management
-React Context API used for:
-Theme (dark/light)
-Chat state
-Thread management
-User prompt handling
+   React Context API used for:
+   Theme (dark/light)
+   Chat state
+   Thread management
+   User prompt handling
 
 5. Settings System
-User settings stored per account
-Synced between frontend and backend
-Includes profile, theme, notifications
+   User settings stored per account
+   Synced between frontend and backend
+   Includes profile, theme, notifications
 
 ⚠️ Known Improvements (Shows Engineering Maturity)
 Add WebSockets for real-time streaming chat
@@ -140,8 +137,8 @@ Dockerize full system
 Deploy on cloud (AWS / Render / Vercel)
 👨‍💻 Author
 
-Vimlesh Gupta
-Full Stack Developer 
+Nidhi Gupta
+Computer Science Engineering Student
 
-GitHub: https://github.com/vimlesh5464
+GitHub: [Nidhi6869](https://github.com/Nidhi6869)
 Project: ApnaGPT

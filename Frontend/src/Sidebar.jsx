@@ -132,7 +132,7 @@ function Sidebar() {
 
       {/* FOOTER */}
       <div className="sign">
-        <p>By Vimlesh Gupta ♥</p>
+        <p>By Nidhi Gupta ♥</p>
       </div>
     </section>
   );

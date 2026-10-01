@@ -9,7 +9,7 @@ from app.db.base import Base
 from app.db.session import engine
 
 app = FastAPI(
-    title="SigmaGPT API",
+    title="ApnaGPT API",
     version="1.0.0"
 )
 
@@ -35,5 +35,5 @@ app.include_router(settings_router, prefix="/api", tags=["Settings"])
 def home():
     return {
         "status": "ok",
-        "message": "SigmaGPT backend running 🚀"
+        "message": "ApnaGPT backend running 🚀"
     }
