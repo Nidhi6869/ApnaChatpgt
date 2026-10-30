@@ -8,9 +8,9 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.models.user import User
+from app.core.config import SECRET_KEY
 
 # ---------------- CONFIG ----------------
-SECRET_KEY = "super-secret-key"   # ⚠️ move to .env in production
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
