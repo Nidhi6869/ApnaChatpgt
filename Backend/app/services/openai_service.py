@@ -59,3 +59,16 @@ def transcribe_audio(file):
         # 🔥 cleanup temp file (VERY IMPORTANT)
         if tmp_path and os.path.exists(tmp_path):
             os.remove(tmp_path)
+
+
+def stream_message(messages):
+    """OpenAI ka jawab tukdon mein yield karta hai."""
+    stream = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=messages,
+        temperature=0.7,
+        stream=True,
+    )
+    for chunk in stream:
+        if chunk.choices and chunk.choices[0].delta.content:
+            yield chunk.choices[0].delta.content

@@ -106,3 +106,36 @@ export const deleteThread = async (threadId) => {
 
   return handleResponse(res);
 };
+
+// -------------stream----------------
+export const sendMessageStream = async (threadId, message, onChunk) => {
+  if (!threadId || !message) {
+    throw new Error("threadId and message are required");
+  }
+
+  const res = await fetch(`${BASE_URL}/chat/stream`, {
+    method: "POST",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ threadId, message }),
+  });
+
+  if (!res.ok) await handleResponse(res);   // 401/400/500 yahin sambhal lega
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let full = "";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    full += decoder.decode(value, { stream: true });
+
+    if (full.includes("[[ERROR]]")) {
+      throw new Error("AI response failed");
+    }
+    onChunk(full);
+  }
+
+  return full;
+};

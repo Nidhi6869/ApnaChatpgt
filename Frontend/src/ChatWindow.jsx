@@ -3,7 +3,7 @@ import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useRef, useEffect } from "react";
 import { ScaleLoader } from "react-spinners";
-import { sendMessage, sendVoice } from "./api/chatApi";
+import { sendMessageStream, sendVoice } from "./api/chatApi";
 import { useNavigate } from "react-router-dom";
 
 function ChatWindow() {
@@ -19,6 +19,7 @@ function ChatWindow() {
   } = useContext(MyContext);
 
   const [loading, setLoading] = useState(false);
+  const [waiting, setWaiting] = useState(false); 
   const [isOpen, setIsOpen] = useState(false);
   const [recording, setRecording] = useState(false);
 
@@ -40,30 +41,51 @@ function ChatWindow() {
 
   // ---------------- CHAT ----------------
   const getReply = async () => {
-    if (!prompt.trim()) return;
+  if (!prompt.trim() || loading) return;
 
-    setLoading(true);
-    setNewChat(false);
+  const userText = prompt;
 
-    try {
-      const data = await sendMessage(currThreadId, prompt);
+  setLoading(true);
+  setWaiting(true);
+  setNewChat(false);
+  setPrompt("");
 
-      setReply(data.reply);
+  // User ka message aur khali assistant message turant dikhao
+  setPrevChats((prev) => [
+    ...prev,
+    { role: "user", content: userText },
+    { role: "assistant", content: "" },
+  ]);
 
-      setPrevChats((prev) => [
-        ...prev,
-        { role: "user", content: prompt },
-        { role: "assistant", content: data.reply },
-      ]);
+  let first = true;
 
-      setPrompt("");
-    } catch (err) {
-      console.log("Chat Error:", err.message);
-    }
+  try {
+    await sendMessageStream(currThreadId, userText, (text) => {
+      if (first) {
+        setWaiting(false);   // pehla tukda aate hi loader band
+        first = false;
+      }
+      setPrevChats((prev) => {
+        const copy = [...prev];
+        copy[copy.length - 1] = { role: "assistant", content: text };
+        return copy;
+      });
+    });
+  } catch (err) {
+    console.log("Chat Error:", err.message);
+    setPrevChats((prev) => {
+      const copy = [...prev];
+      copy[copy.length - 1] = {
+        role: "assistant",
+        content: "⚠️ Something went wrong. Please try again.",
+      };
+      return copy;
+    });
+  }
 
-    setLoading(false);
-  };
-
+  setWaiting(false);
+  setLoading(false);
+};
   // ---------------- VOICE ----------------
   const startRecording = async () => {
     try {
@@ -89,12 +111,12 @@ function ChatWindow() {
 
           setLoading(true);
 
-          // 🔥 AUDIO BLOB
+          //  AUDIO BLOB
           const audioBlob = new Blob(chunksRef.current, {
             type: "audio/webm", // or "audio/wav"
           });
 
-          // 🔥 STOP MIC
+          //  STOP MIC
           stream.getTracks().forEach((track) => track.stop());
 
           const data = await sendVoice(audioBlob);
@@ -190,8 +212,8 @@ function ChatWindow() {
       <Chat />
 
       {/* LOADER */}
-      <ScaleLoader color="#fff" loading={loading} />
-
+      <ScaleLoader color="#fff" loading={waiting} />
+      
       {/* INPUT */}
       <div className="chatInput">
         <div className="inputBox">
