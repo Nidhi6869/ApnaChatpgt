@@ -1,7 +1,27 @@
 const BASE_URL = "http://127.0.0.1:8000/api";
 
+// ---------------- TOKEN HELPERS ----------------
+const getToken = () => localStorage.getItem("token");
+
+const authHeaders = (extra = {}) => {
+  const token = getToken();
+  if (!token) throw new Error("Please login first");
+
+  return {
+    Authorization: `Bearer ${token}`,
+    ...extra,
+  };
+};
+
 // ---------------- SAFE RESPONSE HANDLER ----------------
 const handleResponse = async (res) => {
+  // Token expire ya galat: logout karke login page par bhejo
+  if (res.status === 401) {
+    localStorage.removeItem("token");
+    window.location.href = "/login";
+    throw new Error("Session expired. Please login again.");
+  }
+
   const contentType = res.headers.get("content-type");
 
   if (!res.ok) {
@@ -32,7 +52,7 @@ export const sendMessage = async (threadId, message) => {
 
   const res = await fetch(`${BASE_URL}/chat`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ threadId, message }),
   });
 
@@ -46,12 +66,12 @@ export const sendVoice = async (audioBlob) => {
   }
 
   const formData = new FormData();
-
-  // ✅ FIX: correct variable name
   formData.append("file", audioBlob, "voice.webm");
 
+  // Yahan Content-Type mat lagana, browser FormData ke liye khud lagata hai
   const res = await fetch(`${BASE_URL}/voice`, {
     method: "POST",
+    headers: authHeaders(),
     body: formData,
   });
 
@@ -60,14 +80,18 @@ export const sendVoice = async (audioBlob) => {
 
 // ---------------- THREADS ----------------
 export const getThreads = async () => {
-  const res = await fetch(`${BASE_URL}/thread`);
+  const res = await fetch(`${BASE_URL}/thread`, {
+    headers: authHeaders(),
+  });
   return handleResponse(res);
 };
 
 export const getThreadMessages = async (threadId) => {
   if (!threadId) throw new Error("threadId is required");
 
-  const res = await fetch(`${BASE_URL}/thread/${threadId}`);
+  const res = await fetch(`${BASE_URL}/thread/${threadId}`, {
+    headers: authHeaders(),
+  });
   return handleResponse(res);
 };
 
@@ -77,6 +101,7 @@ export const deleteThread = async (threadId) => {
 
   const res = await fetch(`${BASE_URL}/thread/${threadId}`, {
     method: "DELETE",
+    headers: authHeaders(),
   });
 
   return handleResponse(res);
